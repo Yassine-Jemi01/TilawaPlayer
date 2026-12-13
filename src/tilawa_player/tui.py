@@ -5,12 +5,12 @@ from __future__ import annotations
 from prompt_toolkit.application import Application
 from prompt_toolkit.filters import Condition
 from prompt_toolkit.key_binding import KeyBindings
-from prompt_toolkit.layout.containers import DynamicContainer, Frame, HSplit, VSplit, Window
+from prompt_toolkit.layout.containers import DynamicContainer, HSplit, VSplit, Window
 from prompt_toolkit.layout.controls import FormattedTextControl
 from prompt_toolkit.layout.dimension import D
 from prompt_toolkit.layout.layout import Layout
 from prompt_toolkit.styles import Style
-from prompt_toolkit.widgets import TextArea
+from prompt_toolkit.widgets import Frame, TextArea
 
 from .catalog import RECITERS, Reciter, parse_surah_number, search_reciters
 
@@ -51,28 +51,63 @@ class TilawaTUI:
         self.selected_surah: int | None = None
         self.notice = ""
 
-        self.search_area = TextArea(height=1, prompt="  /  ", multiline=False, style="class:search")
-        self.surah_area = TextArea(height=1, prompt="  >  ", multiline=False, style="class:search")
+        self.search_area = TextArea(
+            height=1, prompt="  /  ", multiline=False, style="class:search"
+        )
+        self.surah_area = TextArea(
+            height=1, prompt="  >  ", multiline=False, style="class:search"
+        )
         self.search_area.buffer.on_text_changed += self._on_search_changed
 
-        self.reciter_control = FormattedTextControl(self._render_reciters, focusable=True)
-        self.reciter_window = Window(
-            content=self.reciter_control, height=D(weight=1), wrap_lines=False, always_hide_cursor=True
+        self.reciter_control = FormattedTextControl(
+            self._render_reciters, focusable=True
         )
-        self.nav_control = FormattedTextControl(self._render_navigation, focusable=True)
+        self.reciter_window = Window(
+            content=self.reciter_control,
+            height=D(weight=1),
+            wrap_lines=False,
+            always_hide_cursor=True,
+        )
+        self.nav_control = FormattedTextControl(
+            self._render_navigation, focusable=True
+        )
         self.nav_window = Window(
-            content=self.nav_control, width=D.exact(22), wrap_lines=False, always_hide_cursor=True
+            content=self.nav_control,
+            width=D.exact(22),
+            wrap_lines=False,
+            always_hide_cursor=True,
         )
         self.page_container = DynamicContainer(self._build_page)
 
-        header = Window(FormattedTextControl(self._render_header), height=3, style="class:header")
-        status = Window(FormattedTextControl(self._render_status), height=1, style="class:status")
-        help_bar = Window(FormattedTextControl(self._render_help), height=1, style="class:help")
+        header = Window(
+            content=FormattedTextControl(self._render_header),
+            height=3,
+            style="class:header",
+        )
+        status = Window(
+            content=FormattedTextControl(self._render_status),
+            height=1,
+            style="class:status",
+        )
+        help_bar = Window(
+            content=FormattedTextControl(self._render_help),
+            height=1,
+            style="class:help",
+        )
         workspace = VSplit(
             [
-                Frame(self.nav_window, title="LIBRARY", width=D.exact(25), style="class:frame"),
+                Frame(
+                    self.nav_window,
+                    title="LIBRARY",
+                    width=D.exact(25),
+                    style="class:frame",
+                ),
                 Window(width=1, char="│", style="class:divider"),
-                Frame(self.page_container, title="TILAWA WORKSPACE", style="class:frame"),
+                Frame(
+                    self.page_container,
+                    title="TILAWA WORKSPACE",
+                    style="class:frame",
+                ),
             ],
             padding=1,
         )
@@ -147,7 +182,7 @@ class TilawaTUI:
             return HSplit(
                 [
                     Window(
-                        FormattedTextControl(
+                        content=FormattedTextControl(
                             [
                                 ("class:accent", "  RECITER LIBRARY\n"),
                                 ("class:title", "  Choose a voice for your listening session.\n"),
@@ -158,7 +193,10 @@ class TilawaTUI:
                         wrap_lines=True,
                     ),
                     self.search_area,
-                    Window(height=1, content=FormattedTextControl([("class:muted", "  RESULTS")])),
+                    Window(
+                        height=1,
+                        content=FormattedTextControl([("class:muted", "  RESULTS")]),
+                    ),
                     Frame(self.reciter_window, title="RECITERS", style="class:frame"),
                     Window(
                         height=1,
@@ -173,7 +211,7 @@ class TilawaTUI:
             return HSplit(
                 [
                     Window(
-                        FormattedTextControl(
+                        content=FormattedTextControl(
                             [
                                 ("class:accent", "  SELECT A SURAH\n\n"),
                                 ("class:title", f"  {name}\n"),
@@ -187,7 +225,10 @@ class TilawaTUI:
                     Frame(
                         HSplit(
                             [
-                                Window(height=1, content=FormattedTextControl([("class:title", "  SURAH NUMBER")])),
+                                Window(
+                                    height=1,
+                                    content=FormattedTextControl([("class:title", "  SURAH NUMBER")]),
+                                ),
                                 self.surah_area,
                                 Window(
                                     height=2,
@@ -215,7 +256,7 @@ class TilawaTUI:
             return HSplit(
                 [
                     Window(
-                        FormattedTextControl(
+                        content=FormattedTextControl(
                             [
                                 ("class:accent", "  READY TO LISTEN\n\n"),
                                 ("class:title", f"  {name}\n"),
@@ -228,7 +269,7 @@ class TilawaTUI:
                     ),
                     Frame(
                         Window(
-                            FormattedTextControl(
+                            content=FormattedTextControl(
                                 [
                                     ("class:success", "  S   STREAM ONLINE\n"),
                                     ("class:subtitle", "      Listen directly without saving the audio file.\n\n"),
@@ -247,7 +288,7 @@ class TilawaTUI:
         return HSplit(
             [
                 Window(
-                    FormattedTextControl(
+                    content=FormattedTextControl(
                         [
                             ("class:accent", "  LISTEN WITH LESS DISTRACTION\n\n"),
                             ("class:title", "  Quran recitations, in your terminal.\n"),
@@ -259,7 +300,7 @@ class TilawaTUI:
                 ),
                 Frame(
                     Window(
-                        FormattedTextControl(
+                        content=FormattedTextControl(
                             [
                                 ("class:muted", "  GET STARTED\n\n"),
                                 ("class:title", "  Browse reciters\n"),
@@ -274,7 +315,7 @@ class TilawaTUI:
                     style="class:frame",
                 ),
                 Window(
-                    FormattedTextControl(
+                    content=FormattedTextControl(
                         [
                             ("class:muted", "\n  DESIGNED FOR THE TERMINAL\n"),
                             ("class:subtitle", "  Keyboard-first navigation  ·  No account required"),
@@ -295,7 +336,10 @@ class TilawaTUI:
             visible_rows = max(6, min(18, screen_rows - 16))
         except Exception:
             visible_rows = 10
-        start = max(0, min(self.selected_index - visible_rows // 2, len(reciters) - visible_rows))
+        start = max(
+            0,
+            min(self.selected_index - visible_rows // 2, len(reciters) - visible_rows),
+        )
         end = min(len(reciters), start + visible_rows)
         output = [("class:muted", f"\n  Showing {start + 1}-{end} of {len(reciters)}\n\n")]
         for index in range(start, end):
@@ -432,7 +476,9 @@ class TilawaTUI:
 
         @bindings.add("down", filter=list_focused)
         def _(event):
-            self.selected_index = min(len(self._visible_reciters()) - 1, self.selected_index + 1)
+            self.selected_index = min(
+                len(self._visible_reciters()) - 1, self.selected_index + 1
+            )
             self.selected_index = max(0, self.selected_index)
             event.app.invalidate()
 
