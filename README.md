@@ -4,147 +4,106 @@
 
 ![TilawaPlayer Logo](logo/TilawaPlayer-logo-180.png)
 
-![Python](https://img.shields.io/badge/python-3-3776AB?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/license-GPLv3-green)
+**A focused Quran listening experience in your terminal.**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL--3.0--only-green)
 ![Reciters](https://img.shields.io/badge/Reciters-30-1E8A4C)
-![Stars](https://img.shields.io/github/stars/MohssineX/TilawaPlayer?style=social)
 
 </div>
 
-A lightweight Quran player built with Python that runs in the terminal and supports streaming and downloading Quran recitations from MP3Quran servers.
+TilawaPlayer is a lightweight terminal Quran player. This repository is a community-maintained fork of [MohssineX/TilawaPlayer](https://github.com/MohssineX/TilawaPlayer), focused on a better keyboard-driven TUI, dependable playback, and a small dependency footprint.
 
-![TilawaPlayer](TilawaPlayer.png)
-![reciters](reciters.png)
+> [!NOTE]
+> The TUI is being rebuilt in stages. The new interface currently handles browsing, searching, and selecting a reciter and surah. Streaming and downloads still use the original playback routines; a fully interactive playback screen and transport controls are not implemented yet.
 
-> [!IMPORTANT]
-> 
-> **This project is currently archived and development has stopped.**
+## Current features
 
-## Features 
+- Full-screen terminal interface built with `prompt_toolkit`
+- Search 30 reciters by name or number
+- Validate and select a surah by number
+- Stream or download a selected recitation
+- Keep the original line-based interface available with `--legacy`
+- No account, telemetry, or background service
 
-- Listen to Quran recitations directly from the terminal
-- Internet streaming and downloading
-- Supports multiple famous Quran reciters
-- Lightweight and works well on devices with limited resources
-
-## Supported Reciters
-
-* Abdul Basit Abdus Samad
-* Mahmoud Khalil Al-Husary
-* Mohamed Siddiq Al-Minshawi
-* Mishary Rashid Alafasy
-* Maher Al-Muaiqly
-* Yasser Al-Dosari
-* Saad Al-Ghamdi
-* Saud Al-Shuraim
-* Ahmed Al-Ajmi
-* Abdul Rahman Al-Sudais
-* Abu Bakr Al-Shatri
-* Muhammad Ayyoub
-* Nasser Al-Qatami
-* Ali Al-Hudhaifi
-* Khalifa Al-Tunaiji
-* Ali Jaber
-* Bandar Baleela
-* Khalid Al-Jalil
-* Abdullah Basfar
-* Salah Bukhatir
-* Abdul Mohsen Al-Qasim
-* Abdullah Al-Juhany
-* Salah Al-Budair
-* Hani Al-Rifai
-* Mohamed Gibril
-* Mahmoud Ali Al-Banna
-* Mustafa Ismail
-* Abdul Bari Al-Thubaity
-* Wadee Al-Yamani
-* Khalid Al-Qahtani
-
-## Supported Platforms
-
-- Windows
-- Linux
-- macOS
-
-Tested on : Linux, Windows 
+Recitations are provided by the [MP3Quran network](https://mp3quran.net/).
 
 ## Requirements
 
-* Python 3.11 or later
-* miniaudio
-* Internet connection
-* Terminal with ANSI escape sequence support
+- Python 3.11 or newer
+- A terminal with UTF-8 and ANSI support
+- Internet connection for streaming and downloads
 
-## Installation
+## Install on Linux
 
-### Clone the repository :
+Clone this fork:
 
 ```bash
-git clone https://github.com/MohssineX/TilawaPlayer.git
+git clone https://github.com/Yassine-Jemi01/TilawaPlayer.git
 cd TilawaPlayer
 ```
 
-### Install dependencies :
-
-```bash
-pip install -r requirements.txt
-```
-
-Or
-
-```bash
-pip install miniaudio
-```
-
-## Usage
-
-Run the program :
-
-```bash
-cd src
-```
-
-```bash
-python main.py
-```
-
-If your system uses `python3` :
-
-```bash
-python3 main.py
-```
----
-
-## If you are a Linux user :
-
-If you are a Linux user, simply clone the repository and then
-
-```bash
-chmod +x setup.sh
-```
+Run the setup script:
 
 ```bash
 ./setup.sh
 ```
 
-It will automatically download the required dependencies and run the application.
+The script creates a local `.venv`, installs the project there, and launches TilawaPlayer. It does not install Python packages into the system environment or require `sudo pip`.
 
-## License
+## Run manually
 
-This project is licensed under the **[GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html)**
+Create and activate a virtual environment, then install the project:
 
----
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+```
 
-## Acknowledgments
+Start the application:
 
-Recitations are streamed and downloaded from the MP3Quran network (mp3quran.net).
+```bash
+tilawa-player
+```
 
----
+To use the original line-based interface:
 
-## Special Thanks 🐱
+```bash
+tilawa-player --legacy
+```
 
-Special thanks to **Mimi**, the legendary, great, and gentle cat.
+## Keyboard controls
 
----
+| Key | Action |
+| --- | --- |
+| `1` | Home |
+| `2` or `Enter` | Browse reciters |
+| `↑` / `↓` | Move through reciters |
+| `/` | Focus reciter search |
+| `Tab` | Switch between search and results |
+| `Enter` | Select a reciter or confirm a surah |
+| `S` | Stream the selected surah |
+| `D` | Download the selected surah |
+| `Esc` | Go back |
+| `F10` / `Ctrl+C` | Quit |
 
-### If you like it, give it a star :)
+## Development
+
+Install development dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Run the tests:
+
+```bash
+pytest -q
+```
+
+## License and attribution
+
+This fork remains licensed under **GNU GPL v3.0 only**. The original project, its reciter data, and existing code were created by [MohssineX](https://github.com/MohssineX). Original copyright notices and licensing information are retained where applicable.
+
+See [LICENSE](LICENSE) for the full license text.
