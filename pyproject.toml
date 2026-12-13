@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tilawaplayer"
+version = "2.0.0.dev0"
+description = "A lightweight Quran recitation player for the terminal."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "miniaudio>=1.73",
+    "prompt-toolkit>=3.0.52,<4",
+]
+
+[project.scripts]
+tilawa-player = "tilawa_player.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "config",
+    "core",
+    "downloader",
+    "input_handler",
+    "logger",
+    "logo",
+    "player",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

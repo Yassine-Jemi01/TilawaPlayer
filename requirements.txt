@@ -1,1 +1,2 @@
 miniaudio>=1.73
+prompt-toolkit>=3.0.52,<4
